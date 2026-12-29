@@ -1,0 +1,59 @@
+[35m.gitignore[m[36m:[m[32m4[m[36m:[m[1;31mtoken[m.json
+[35mARCHITECTURE.md[m[36m:[m[32m70[m[36m:[m2. **Redirect & Content Inspection (`inspect_url`):** Follows up to 5 redirects (re-validating each hop), reads up to 100 KB HTML, detects `<input type="[1;31mpassword[m">`, counts `<img>` trackers, and runs URL rules + 3-class ML.
+[35mARCHITECTURE.md[m[36m:[m[32m78[m[36m:[m- All [1;31msecret[ms (`GOOGLE_API_KEY`, `credentials.json`, `[1;31mtoken[m.json`) are loaded from environment variables or gitignored files.
+[35mCOMPLIANCE.md[m[36m:[m[32m39[m[36m:[m- **Gitignored [1;31msecret[ms & caches:** `credentials.json`, `credentials.json.json`, `[1;31mtoken[m.json`, `.env`, `data/`, `*.csv`, `*.joblib`, `*.db`, `gemma_cache.json`, `gemma_image_cache.json`, `node_modules/`, `.next/`, `__pycache__/`.
+[35mREADME.md[m[36m:[m[32m30[m[36m:[m- `POST /sandbox/inspect` (`backend/sandbox_inspector.py`) validates URLs against SSRF (blocks private/loopback/link-local IPs), traces up to 5 HTTP redirects, and detects `<input type="[1;31mpassword[m">` forms.
+[35mREADME.md[m[36m:[m[32m48[m[36m:[mexport GOOGLE_API_KEY="your-google-gemini-[1;31mapi-key[m"
+[35mREADME.md[m[36m:[m[32m55[m[36m:[m$env:GOOGLE_API_KEY="your-google-gemini-[1;31mapi-key[m"
+[35mREADME.md[m[36m:[m[32m76[m[36m:[m4. Download the client [1;31msecret[m JSON and save it as `backend/credentials.json` (gitignored).
+[35mREADME.md[m[36m:[m[32m77[m[36m:[m5. Start the backend and click **Connect Gmail** in the frontend; `backend/[1;31mtoken[m.json` (gitignored) will be created after consent.
+[35mbackend/.gitignore[m[36m:[m[32m3[m[36m:[m[1;31mtoken[m.json
+[35mbackend/gemma_client.py[m[36m:[m[32m52[m[36m:[m    [1;31mapi_key[m = os.getenv("GOOGLE_API_KEY")
+[35mbackend/gemma_client.py[m[36m:[m[32m53[m[36m:[m    if not [1;31mapi_key[m:
+[35mbackend/gemma_client.py[m[36m:[m[32m56[m[36m:[m        [1;31mapi_key[m=[1;31mapi_key[m,
+[35mbackend/gemma_client.py[m[36m:[m[32m65[m[36m:[m    [1;31mapi_key[m = os.getenv("GOOGLE_API_KEY")
+[35mbackend/gemma_client.py[m[36m:[m[32m66[m[36m:[m    if not [1;31mapi_key[m:
+[35mbackend/gemma_client.py[m[36m:[m[32m69[m[36m:[m        [1;31mapi_key[m=[1;31mapi_key[m,
+[35mbackend/gemma_client.py[m[36m:[m[32m290[m[36m:[m        max_output_[1;31mtoken[ms=2048,
+[35mbackend/gemma_client.py[m[36m:[m[32m397[m[36m:[m        max_output_[1;31mtoken[ms=450,
+[35mbackend/gemma_client.py[m[36m:[m[32m471[m[36m:[m    clue_text = f'"{top_quote}"' if top_quote else "urgent requests for [1;31mpassword[ms or links"
+[35mbackend/gemma_client.py[m[36m:[m[32m488[m[36m:[m                "Reply with your [1;31mpassword[m",
+[35mbackend/gemma_client.py[m[36m:[m[32m503[m[36m:[m            f"Watch out for {risk_badge}-risk phishing emails asking for urgent action or [1;31mpassword[ms. "
+[35mbackend/gemma_client.py[m[36m:[m[32m506[m[36m:[m        "teaching_tip": "Pause before clicking: real organizations never demand your [1;31mpassword[m or PIN through an urgent link.",
+[35mbackend/gemma_client.py[m[36m:[m[32m635[m[36m:[m                    "max_output_[1;31mtoken[ms": 800,
+[35mbackend/gemma_client.py[m[36m:[m[32m745[m[36m:[m                    "max_output_[1;31mtoken[ms": 500,
+[35mbackend/integrations/gmail_oauth.py[m[36m:[m[32m14[m[36m:[mTOKEN_FILE = BASE_DIR / "[1;31mtoken[m.json"
+[35mbackend/integrations/gmail_oauth.py[m[36m:[m[32m20[m[36m:[m    flow = Flow.from_client_[1;31msecret[ms_file(
+[35mbackend/integrations/gmail_oauth.py[m[36m:[m[32m38[m[36m:[m    flow = Flow.from_client_[1;31msecret[ms_file(
+[35mbackend/integrations/gmail_oauth.py[m[36m:[m[32m45[m[36m:[m    flow.fetch_[1;31mtoken[m(code=code)
+[35mbackend/integrations/gmail_oauth.py[m[36m:[m[32m56[m[36m:[m        if creds and creds.expired and creds.refresh_[1;31mtoken[m:
+[35mbackend/main.py[m[36m:[m[32m111[m[36m:[m    [1;31mapi_key[m = os.getenv("GOOGLE_API_KEY") or ""
+[35mbackend/main.py[m[36m:[m[32m112[m[36m:[m    body = "Dear customer, your account suspended within 24 hours. Enter your [1;31mpassword[m now to verify your account."
+[35mbackend/main.py[m[36m:[m[32m132[m[36m:[m        "[1;31mapi_key[m_present": bool([1;31mapi_key[m),
+[35mbackend/main.py[m[36m:[m[32m133[m[36m:[m        "[1;31mapi_key[m_prefix": [1;31mapi_key[m[:6] if [1;31mapi_key[m else "",
+[35mbackend/main.py[m[36m:[m[32m364[m[36m:[m        '<input type="[1;31mpassword[m" name="[1;31mpassword[m">'
+[35mbackend/main.py[m[36m:[m[32m367[m[36m:[m        "<p>Your account suspended within 24 hours. Enter your [1;31mpassword[m to verify.</p>"
+[35mbackend/ml/train_3class.py[m[36m:[m[32m143[m[36m:[m        "paypal_phishing": "Dear customer, your account suspended within 24 hours. Enter your [1;31mpassword[m now to verify your account. From PayPal Support support@paypa1-secure.com",
+[35mbackend/rule_engine.py[m[36m:[m[32m44[m[36m:[m    "enter your [1;31mpassword[m",
+[35mbackend/rule_engine.py[m[36m:[m[32m47[m[36m:[m    "verify your [1;31mpassword[m",
+[35mbackend/rule_engine.py[m[36m:[m[32m178[m[36m:[m            # typosquat_brand: compare first label (and its leading hyphen [1;31mtoken[m) against known brands
+[35mbackend/rule_engine.py[m[36m:[m[32m180[m[36m:[m            first_[1;31mtoken[m = first_label.split("-")[0]
+[35mbackend/rule_engine.py[m[36m:[m[32m184[m[36m:[m            if len(first_[1;31mtoken[m) >= 3 and first_[1;31mtoken[m not in candidates:
+[35mbackend/rule_engine.py[m[36m:[m[32m185[m[36m:[m                candidates.append(first_[1;31mtoken[m)
+[35mbackend/sandbox_inspector.py[m[36m:[m[32m20[m[36m:[mPASSWORD_INPUT_RE = re.compile(r'<input\b[^>]*type\s*=\s*["\']?[1;31mpassword[m\b', re.IGNORECASE)
+[35mbackend/sandbox_inspector.py[m[36m:[m[32m143[m[36m:[m    has_[1;31mpassword[m_form: bool,
+[35mbackend/sandbox_inspector.py[m[36m:[m[32m150[m[36m:[m    if has_[1;31mpassword[m_form and (rule_score >= 0.2 or (ml_phishing_prob or 0.0) >= 0.6):
+[35mbackend/sandbox_inspector.py[m[36m:[m[32m152[m[36m:[m    elif has_[1;31mpassword[m_form or rule_score >= 0.2 or ml_top_class == "phishing":
+[35mbackend/sandbox_inspector.py[m[36m:[m[32m165[m[36m:[m        + ("contains a credential/[1;31mpassword[m form and " if has_[1;31mpassword[m_form else "")
+[35mbackend/sandbox_inspector.py[m[36m:[m[32m175[m[36m:[m    has_[1;31mpassword[m_form: bool,
+[35mbackend/sandbox_inspector.py[m[36m:[m[32m183[m[36m:[m        "Given this redirect chain, page title, visible text snippet, and [1;31mpassword[m-form flag, "
+[35mbackend/sandbox_inspector.py[m[36m:[m[32m188[m[36m:[m        f"Has [1;31mpassword[m form: {has_[1;31mpassword[m_form}\n"
+[35mbackend/sandbox_inspector.py[m[36m:[m[32m198[m[36m:[m                max_output_[1;31mtoken[ms=350,
+[35mbackend/sandbox_inspector.py[m[36m:[m[32m255[m[36m:[m        "has_[1;31mpassword[m_form": False,
+[35mbackend/sandbox_inspector.py[m[36m:[m[32m317[m[36m:[m    has_[1;31mpassword[m_form = bool(PASSWORD_INPUT_RE.search(raw_html))
+[35mbackend/sandbox_inspector.py[m[36m:[m[32m349[m[36m:[m        has_[1;31mpassword[m_form=has_[1;31mpassword[m_form,
+[35mbackend/sandbox_inspector.py[m[36m:[m[32m359[m[36m:[m        has_[1;31mpassword[m_form=has_[1;31mpassword[m_form,
+[35mbackend/sandbox_inspector.py[m[36m:[m[32m371[m[36m:[m        "has_[1;31mpassword[m_form": has_[1;31mpassword[m_form,
+[35mbackend/test_gemma.py[m[36m:[m[32m20[m[36m:[m            "unusual activity. Act now within 24 hours to verify your [1;31mpassword[m and "
+[35mdocs/AI_REVIEW_NOTES.md[m[36m:[m[32m12[m[36m:[mAll Gemma 4 calls go through `google.genai.Client([1;31mapi_key[m=os.getenv("GOOGLE_API_KEY"))`:
+[35mdocs/CLOUDFLARE_DEPLOYMENT.md[m[36m:[m[32m27[m[36m:[m$env:GOOGLE_API_KEY="your-google-gemini-[1;31ma
